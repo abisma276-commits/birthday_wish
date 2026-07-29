@@ -1,0 +1,159 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday, Hamza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=17">
+</head>
+<body>
+
+<!-- ============ PAGE 1 · TURNSTILE ============ -->
+<section class="page is-active" id="p1">
+  <div class="stadium-glow"></div>
+
+  <div class="ticket">
+    <div class="ticket-head">
+      <span data-c="login.kicker"></span>
+      <span class="ticket-est"></span>
+    </div>
+
+    <div class="ticket-body">
+      <div class="ticket-top">
+        <div>
+          <div class="micro">PLAYER</div>
+          <div class="ticket-name" data-c="name"></div>
+        </div>
+        <div class="ticket-num" data-c="age"></div>
+      </div>
+
+      <div class="ticket-meta">
+        <span>GATE 7</span><span>SEAT 30</span><span>FIXTURE&nbsp;·&nbsp;29 JULY</span>
+      </div>
+
+      <hr class="perf">
+
+      <h1 class="gate-title" data-c="login.title"></h1>
+      <p class="gate-sub" data-c="login.sub"></p>
+
+      <form id="loginForm" autocomplete="off">
+        <input id="pw" type="text" inputmode="text" autocomplete="off"
+               spellcheck="false" aria-label="Password">
+        <button type="submit" data-c="login.button"></button>
+      </form>
+
+      <p class="hint" id="hint" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="ticket-stripe"></div>
+  </div>
+</section>
+
+
+<!-- ============ PAGE 2 · PENALTY SHOOTOUT ============ -->
+<section class="page" id="p2">
+  <div class="cabinet-light"></div>
+
+  <!-- the game -->
+  <div class="pk" id="pk">
+    <h2 class="pk-title" data-c="pk.title"></h2>
+    <p class="pk-help" id="pkHelp" data-c="pk.help"></p>
+
+    <div class="pk-head">
+      <div class="pk-label" data-c="pk.label"></div>
+      <div class="pk-shots" id="pkShots"></div>
+    </div>
+
+    <div class="pitch">
+    <div class="goal">
+      <div class="crossbar"></div>
+      <div class="keeper" id="keeper">
+        <svg viewBox="0 0 40 46" aria-hidden="true">
+          <ellipse cx="20" cy="41" rx="13" ry="4" fill="#000" opacity=".22"/>
+          <rect x="11" y="16" width="18" height="21" rx="8" fill="#F5D387"/>
+          <circle cx="20" cy="10" r="8" fill="#FFE9C0"/>
+          <circle cx="5"  cy="21" r="5" fill="#E8B23C"/>
+          <circle cx="35" cy="21" r="5" fill="#E8B23C"/>
+        </svg>
+      </div>
+      <div class="zones" id="zones"></div>
+
+      <div class="ball" id="ball">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="15" fill="#FFFDF7"/>
+          <path d="M16 6l5 3.6-1.9 5.9h-6.2L11 9.6z" fill="#1A0A10"/>
+          <path d="M6.5 13.5l2 6-3 2.4M25.5 13.5l-2 6 3 2.4M12 25l4 2 4-2" stroke="#1A0A10" stroke-width="1.6" fill="none"/>
+        </svg>
+      </div>
+
+      <div class="shout" id="shout" role="status" aria-live="polite"></div>
+    </div>
+    </div>
+  </div>
+
+  <!-- the reward, revealed after the last penalty -->
+  <div class="pk-result" id="pkResult" hidden>
+    <div class="portrait-wrap">
+      <div class="portrait"><img src="assets/portrait.gif" alt=""></div>
+      <div class="portrait-cap" data-c="portraitCaption"></div>
+    </div>
+
+    <div class="pk-score">
+      <div class="micro" data-c="pk.resultLabel"></div>
+      <div class="pk-score-num"><span id="pkFinal">0</span> / <span id="pkOf">5</span></div>
+    </div>
+
+    <p class="pk-line" data-c="pk.resultLine"></p>
+
+    <button class="next-page" data-go="p3" data-c="pk.next"></button>
+  </div>
+</section>
+
+
+<!-- ============ PAGE 3 · MANGOES ============ -->
+<section class="page" id="p3">
+  <h2 class="mango-title" data-c="mangoIntro"></h2>
+  <p class="mango-help" data-c="mangoHelp"></p>
+
+  <div class="grove" id="grove"></div>
+
+  <div class="mango-reveal" id="mangoReveal" role="status" aria-live="polite"></div>
+
+  <div class="mango-count"><span id="mangoCount">0</span> / <span id="mangoTotal">0</span></div>
+
+  <button class="next-page" data-go="p4" id="toFinal">FULL TIME →</button>
+</section>
+
+
+<!-- ============ PAGE 4 · FULL TIME ============ -->
+<section class="page" id="p4">
+  <div class="floodlights"></div>
+
+  <div class="scoreboard">
+    <div class="sb-label" data-c="finalScoreLabel"></div>
+    <div class="sb-score"><span data-c="name"></span><b data-c="age"></b></div>
+  </div>
+
+  <div class="letter" id="letter"></div>
+  <div class="signoff" data-c="signOff"></div>
+
+  <div class="player" id="player" hidden>
+    <button id="playBtn" aria-label="Play">▶</button>
+    <div class="player-meta">
+      <div class="player-title" data-c="songTitle"></div>
+      <div class="player-artist" data-c="songArtist"></div>
+    </div>
+    <audio id="audio" preload="none"></audio>
+  </div>
+</section>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="content.js?v=17"></script>
+<script src="script.js?v=17"></script>
+</body>
+</html>
+

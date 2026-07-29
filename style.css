@@ -1,0 +1,470 @@
+/* ==========================================================
+   Happy Birthday Hamza — Portugal palette
+   Dominant oxblood · bottle green rooms · gold carries meaning
+   ========================================================== */
+
+:root{
+  --oxblood:#7C0F26;
+  --oxblood-dk:#5C0A1B;
+  --red:#A4122F;
+  --bottle:#08402A;
+  --bottle-dk:#04150E;
+  --green:#046A38;
+  --gold:#E8B23C;
+  --gold-lt:#F5D387;
+  --mango:#F58B1F;
+  --mango-lt:#FFC46B;
+  --cream:#F7F1E3;
+  --ink:#1A0A10;
+
+  --ease:cubic-bezier(.34,1.56,.64,1);      /* the bouncy one */
+  --ease-out:cubic-bezier(.22,.61,.36,1);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+/* author `display` rules beat the UA's [hidden] rule — this puts it back */
+[hidden]{display:none !important}
+
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:"Nunito",system-ui,sans-serif;
+  background:var(--oxblood-dk);
+  color:var(--cream);
+  overflow:hidden;
+}
+
+/* ---------- page machinery ---------- */
+.page{
+  position:fixed; inset:0;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  padding:24px 20px calc(24px + env(safe-area-inset-bottom));
+  opacity:0; visibility:hidden; pointer-events:none;
+  transform:scale(.985);
+  transition:opacity .5s var(--ease-out), transform .5s var(--ease-out), visibility .5s;
+  overflow-y:auto;
+}
+.page.is-active{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+
+.micro{font-size:9px;letter-spacing:.2em;opacity:.5;font-weight:800}
+
+/* ---------- shared next button ---------- */
+.next-page{
+  margin-top:26px; flex:none;
+  background:transparent;
+  border:1.5px solid currentColor;
+  color:var(--gold);
+  font-family:"Nunito",sans-serif;
+  font-weight:900; font-size:11px; letter-spacing:.18em;
+  padding:13px 26px; border-radius:100px;
+  cursor:pointer;
+  transition:transform .25s var(--ease), background .25s, color .25s;
+}
+.next-page:hover,.next-page:focus-visible{
+  transform:translateY(-3px) scale(1.04);
+  background:var(--gold); color:var(--bottle-dk);
+}
+
+/* ==========================================================
+   PAGE 1 · TURNSTILE
+   ========================================================== */
+#p1{background:var(--oxblood)}
+.stadium-glow{
+  position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse at 50% -10%, rgba(255,220,180,.22), transparent 58%);
+}
+
+.ticket{
+  position:relative; z-index:1;
+  width:min(370px,100%);
+  background:var(--cream); color:var(--ink);
+  border-radius:20px; overflow:hidden;
+  box-shadow:0 24px 60px rgba(0,0,0,.42);
+  animation:ticket-in .7s var(--ease) both;
+}
+@keyframes ticket-in{from{opacity:0;transform:translateY(26px) rotate(-1.5deg)}}
+
+.ticket.shake{animation:shake .45s}
+@keyframes shake{
+  10%,90%{transform:translateX(-2px)} 20%,80%{transform:translateX(4px)}
+  30%,50%,70%{transform:translateX(-7px)} 40%,60%{transform:translateX(7px)}
+}
+
+.ticket-head{
+  background:var(--oxblood); color:var(--cream);
+  padding:11px 16px;
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:9px; letter-spacing:.2em; font-weight:800;
+}
+.ticket-est{opacity:.65}
+
+.ticket-body{padding:18px 20px 22px}
+.ticket-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.ticket-name{
+  font-family:"Anton",sans-serif;
+  font-size:38px; line-height:.95; letter-spacing:.01em;
+  color:var(--oxblood);
+}
+.ticket-num{
+  font-family:"Anton",sans-serif;
+  font-size:54px; line-height:.8; color:var(--oxblood); opacity:.9;
+}
+.ticket-meta{
+  display:flex; gap:14px; flex-wrap:wrap;
+  margin-top:10px; font-size:9px; letter-spacing:.16em;
+  font-weight:800; opacity:.45;
+}
+
+.perf{
+  border:none; margin:18px 0;
+  border-top:2px dashed rgba(26,10,16,.22);
+}
+
+.gate-title{
+  font-family:"Fraunces",serif; font-weight:600;
+  font-size:26px; line-height:1.15; margin:0 0 6px;
+  color:var(--ink);
+}
+.gate-sub{margin:0 0 18px;font-size:13px;opacity:.6}
+
+#loginForm{display:flex;gap:8px}
+#pw{
+  flex:1; min-width:0;
+  font-family:"Nunito",sans-serif; font-weight:800;
+  font-size:16px; letter-spacing:.24em; text-transform:uppercase;
+  padding:14px 16px;
+  border:2px solid rgba(26,10,16,.16); border-radius:12px;
+  background:#fff; color:var(--ink);
+  transition:border-color .25s, box-shadow .25s;
+}
+#pw:focus{outline:none;border-color:var(--oxblood);box-shadow:0 0 0 4px rgba(124,15,38,.12)}
+#pw.wrong{border-color:var(--red);box-shadow:0 0 0 4px rgba(164,18,47,.16)}
+
+#loginForm button{
+  flex:none;
+  background:var(--oxblood); color:var(--cream);
+  border:none; border-radius:12px;
+  font-family:"Nunito",sans-serif; font-weight:900;
+  font-size:11px; letter-spacing:.16em;
+  padding:0 20px; cursor:pointer;
+  transition:transform .22s var(--ease), background .22s;
+}
+#loginForm button:hover{transform:scale(1.05);background:var(--red)}
+
+.hint{
+  min-height:34px; margin:12px 0 0;
+  font-size:12.5px; line-height:1.45; color:var(--red);
+  opacity:0; transform:translateY(-4px);
+  transition:opacity .35s, transform .35s var(--ease);
+}
+.hint.show{opacity:1;transform:none}
+
+.ticket-stripe{
+  height:8px;
+  background:linear-gradient(90deg,var(--green) 0 62%,var(--gold) 62%);
+}
+
+/* ==========================================================
+   PAGE 2 · QUOTES
+   ========================================================== */
+#p2{background:var(--oxblood)}
+.cabinet-light{
+  position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse at 50% -8%, rgba(255,220,180,.22), transparent 58%);
+}
+
+.pk-title{
+  font-family:"Fraunces",serif; font-weight:600; font-size:27px;
+  margin:0; text-align:center; color:var(--cream);
+}
+
+.portrait-wrap{position:relative;z-index:1;text-align:center;flex:none}
+.portrait{
+  position:relative; width:190px; aspect-ratio:1; margin:0 auto;
+  border-radius:16px; overflow:hidden; background:var(--bottle-dk);
+  box-shadow:0 0 46px rgba(232,178,60,.22) inset, 0 10px 34px rgba(0,0,0,.4);
+  cursor:pointer;
+}
+.portrait img{
+  position:absolute; width:118%; height:118%; top:-4%; left:-9%;
+  object-fit:cover;
+  filter:brightness(1.6) contrast(1.5) sepia(1) hue-rotate(5deg) saturate(3.2);
+}
+.portrait::after{
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(circle at 50% 42%, transparent 38%, var(--bottle-dk) 82%);
+}
+.portrait:active{transform:scale(.97)}
+.portrait-cap{
+  margin-top:10px; font-size:9.5px; letter-spacing:.24em;
+  font-weight:900; color:var(--gold);
+}
+
+/* ---------- the shootout ---------- */
+.pk{position:relative;z-index:1;width:min(420px,100%);flex:none}
+
+.pk-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+
+/* the green pitch panel — keeps green as a block, not the whole screen */
+.pitch{
+  position:relative;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 26px, transparent 26px 52px),
+    linear-gradient(180deg,#0B5234,#052E1C);
+  border:1px solid rgba(232,178,60,.22);
+  border-radius:18px;
+  padding:14px 14px 74px;
+  box-shadow:0 16px 40px rgba(0,0,0,.34);
+}
+.pk-label{font-size:9.5px;letter-spacing:.24em;font-weight:900;color:var(--gold)}
+.pk-shots{display:flex;gap:7px}
+.pk-shots i{
+  width:9px;height:9px;border-radius:50%;
+  border:1.5px solid rgba(232,178,60,.45);
+  transition:all .35s var(--ease);
+}
+.pk-shots i.scored{background:var(--gold);border-color:var(--gold);transform:scale(1.2)}
+.pk-shots i.missed{background:var(--red);border-color:var(--red)}
+
+/* goal frame */
+.goal{
+  position:relative;
+  aspect-ratio:16/9;
+  border:5px solid var(--cream);
+  border-bottom:none;
+  border-radius:8px 8px 0 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.13) 0 1px, transparent 1px 15px),
+    repeating-linear-gradient(0deg,  rgba(255,255,255,.13) 0 1px, transparent 1px 15px),
+    rgba(0,0,0,.22);
+  box-shadow:0 0 40px rgba(232,178,60,.12);
+}
+.crossbar{
+  position:absolute; left:-5px; right:-5px; top:-5px; height:5px;
+  background:var(--cream); border-radius:3px;
+}
+
+.zones{
+  position:absolute; inset:0;
+  display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(2,1fr);
+}
+.zones button{
+  border:none; background:transparent; cursor:pointer;
+  border-radius:6px;
+  transition:background .2s;
+}
+.zones button:hover{background:rgba(232,178,60,.13)}
+.pk.locked .zones button{cursor:default}
+.pk.locked .zones button:hover{background:transparent}
+
+.keeper{
+  position:absolute; left:50%; top:62%;
+  width:20%; z-index:2;
+  transform:translate(-50%,-50%);
+  transition:left .42s var(--ease-out), top .42s var(--ease-out), transform .42s var(--ease-out);
+}
+.keeper svg{width:100%;height:auto;display:block}
+
+.ball{
+  position:absolute; left:50%; top:124%;
+  width:11%; z-index:3;
+  transform:translate(-50%,-50%);
+}
+.ball svg{width:100%;height:auto;display:block}
+.ball.kick{transition:left .38s var(--ease-out), top .38s var(--ease-out), transform .38s linear}
+.ball.reset{transition:none}
+
+.shout{
+  position:absolute; left:0; right:0; top:34%;
+  text-align:center; z-index:4; pointer-events:none;
+  font-family:"Anton",sans-serif; font-size:44px; letter-spacing:.02em;
+  color:var(--gold); text-shadow:0 4px 18px rgba(0,0,0,.6);
+  opacity:0; transform:scale(.6);
+}
+.shout.show{animation:shout .9s var(--ease) both}
+.shout.miss{color:var(--red)}
+@keyframes shout{
+  0%{opacity:0;transform:scale(.6)}
+  22%{opacity:1;transform:scale(1.12)}
+  72%{opacity:1;transform:scale(1)}
+  100%{opacity:0;transform:scale(1)}
+}
+
+.pk-help{
+  margin:6px 0 18px; text-align:center;
+  font-size:10px; letter-spacing:.2em; font-weight:900;
+  color:var(--gold-lt); opacity:.55; text-transform:uppercase;
+  transition:opacity .3s;
+}
+.pk-help.hide{opacity:0}
+
+/* ---------- the reward screen ---------- */
+.pk-result{
+  position:relative; z-index:1;
+  width:min(420px,100%); flex:none; text-align:center;
+}
+.pk-result.show{animation:reward .7s var(--ease) both}
+@keyframes reward{from{opacity:0;transform:scale(.94)}}
+
+.pk-score{margin-top:22px}
+.pk-score .micro{color:var(--gold);opacity:.6}
+.pk-score-num{
+  font-family:"Anton",sans-serif; font-size:46px; line-height:1;
+  color:var(--cream); margin-top:3px;
+}
+.pk-score-num span:first-child{color:var(--gold)}
+
+.pk-line{
+  margin:22px auto 0; max-width:34ch;
+  font-family:"Fraunces",serif; font-style:italic;
+  font-size:17px; line-height:1.45;
+  color:var(--gold-lt);
+}
+
+.pk-result .next-page{margin-top:30px}
+
+/* ==========================================================
+   PAGE 3 · MANGOES
+   ========================================================== */
+#p3{
+  background:linear-gradient(165deg,#FFF7E6,#FFE2B4);
+  color:#6E3405;
+  justify-content:flex-start; padding-top:38px;
+}
+.mango-title{
+  font-family:"Fraunces",serif; font-weight:600; font-size:27px;
+  margin:0; text-align:center; flex:none;
+}
+.mango-help{
+  margin:6px 0 0; font-size:10px; letter-spacing:.22em;
+  font-weight:900; opacity:.4; text-transform:uppercase; flex:none;
+}
+
+.grove{
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:14px; width:min(400px,100%); margin-top:26px; flex:none;
+}
+.mango{
+  position:relative; aspect-ratio:1;
+  border:none; background:transparent; padding:0; cursor:pointer;
+  transition:transform .3s var(--ease);
+  animation:drop .55s var(--ease) both;
+}
+@keyframes drop{from{opacity:0;transform:translateY(-22px) scale(.7)}}
+.mango:hover{transform:translateY(-5px) rotate(-5deg) scale(1.08)}
+.mango:active{transform:scale(.9)}
+.mango svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 8px rgba(160,80,0,.28))}
+.mango.opened{opacity:.34;transform:scale(.86);cursor:default}
+.mango.opened:hover{transform:scale(.86)}
+
+.mango-reveal{
+  width:min(420px,100%); margin-top:22px; min-height:96px;
+  background:rgba(255,255,255,.66);
+  border:1.5px solid rgba(160,80,0,.16);
+  border-radius:18px; padding:20px;
+  font-family:"Fraunces",serif; font-size:17.5px; line-height:1.42;
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  opacity:0; transform:translateY(8px);
+  transition:opacity .4s, transform .4s var(--ease);
+  flex:none;
+}
+.mango-reveal.show{opacity:1;transform:none}
+.mango-reveal.pop{animation:pop .42s var(--ease)}
+@keyframes pop{from{transform:scale(.94)}}
+
+.mango-count{
+  margin-top:14px; font-size:10px; letter-spacing:.2em;
+  font-weight:900; opacity:.35; flex:none;
+}
+#p3 .next-page{color:#B4560A;opacity:0;pointer-events:none;transition:opacity .5s}
+#p3 .next-page.show{opacity:1;pointer-events:auto}
+#p3 .next-page:hover{background:#B4560A;color:#FFF7E6}
+
+/* ==========================================================
+   PAGE 4 · FULL TIME
+   ========================================================== */
+#p4{
+  background:radial-gradient(circle at 50% 12%,#0B5234,var(--bottle) 58%,#031C11);
+  justify-content:flex-start; padding-top:40px;
+}
+.floodlights{
+  position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(circle at 16% 4%, rgba(245,211,135,.20), transparent 34%),
+    radial-gradient(circle at 84% 4%, rgba(245,211,135,.20), transparent 34%);
+}
+
+.scoreboard{
+  position:relative; z-index:1; flex:none;
+  border:1.5px solid rgba(232,178,60,.34);
+  border-radius:14px; padding:12px 22px; text-align:center;
+  background:rgba(0,0,0,.24);
+}
+.sb-label{font-size:9px;letter-spacing:.3em;font-weight:900;color:var(--gold);opacity:.75}
+.sb-score{
+  font-family:"Anton",sans-serif; font-size:30px; line-height:1.1;
+  color:var(--cream); margin-top:3px;
+  display:flex; align-items:baseline; gap:14px; justify-content:center;
+}
+.sb-score b{color:var(--gold);font-size:38px}
+
+.letter{
+  position:relative; z-index:1;
+  width:min(430px,100%); margin-top:24px; flex:none;
+  font-family:"Fraunces",serif; font-size:16px; line-height:1.54;
+  color:var(--gold-lt);
+}
+.letter p{
+  margin:0 0 15px;
+  opacity:0; transform:translateY(12px);
+  animation:rise .8s var(--ease-out) forwards;
+}
+@keyframes rise{to{opacity:1;transform:none}}
+.letter p:last-child{
+  margin-bottom:0; font-size:21px; color:var(--gold); font-weight:600;
+  line-height:1.3;
+}
+
+.signoff{
+  width:min(430px,100%); margin-top:18px; flex:none;
+  font-size:10px; letter-spacing:.24em; font-weight:900;
+  color:var(--gold); opacity:.6;
+}
+
+.player{
+  width:min(430px,100%); margin-top:28px; flex:none;
+  display:flex; align-items:center; gap:14px;
+  background:rgba(0,0,0,.3);
+  border:1px solid rgba(232,178,60,.26);
+  border-radius:16px; padding:12px 16px;
+}
+.player button{
+  width:44px;height:44px;flex:none;border-radius:50%;
+  background:var(--gold);color:var(--bottle-dk);
+  border:none;font-size:16px;cursor:pointer;
+  transition:transform .22s var(--ease);
+}
+.player button:hover{transform:scale(1.1)}
+.player-title{font-weight:900;font-size:14px;color:var(--cream)}
+.player-artist{font-size:11px;opacity:.55;color:var(--cream)}
+
+/* ---------- confetti ---------- */
+#confetti{
+  position:fixed; inset:0; pointer-events:none; z-index:99;
+  width:100%; height:100%;
+}
+
+/* ---------- small screens ---------- */
+@media (max-width:400px){
+  .grove{grid-template-columns:repeat(4,1fr)}
+  .ticket-name{font-size:32px}
+  .ticket-num{font-size:46px}
+  .shout{font-size:36px}
+  .pk-line{font-size:15.5px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
